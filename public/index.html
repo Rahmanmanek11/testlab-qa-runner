@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TestLab — Penguji Browser Lokal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2334d399'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='%23052e22'%3ETL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">TL</span>
+        <div>
+          <h1>TestLab</h1>
+          <p>Penguji browser lokal untuk aplikasimu sendiri</p>
+        </div>
+      </div>
+      <span class="pill">Hanya alamat lokal</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Pengaturan pengujian</h2>
+      <form id="form" autocomplete="off">
+        <div class="grid">
+          <label class="field span-2">
+            <span>URL aplikasi (lokal)</span>
+            <input id="url" type="url" value="http://localhost:3000" placeholder="http://localhost:3000" required>
+            <small>Hanya localhost, 127.0.0.1, *.local, atau IP jaringan pribadi.</small>
+          </label>
+          <label class="field">
+            <span>Jumlah tab</span>
+            <input id="tabs" type="number" min="1" max="20" value="3" required>
+            <small>1–20 tab, berjalan bersamaan.</small>
+          </label>
+          <label class="field">
+            <span>Siklus per tab</span>
+            <input id="cycles" type="number" min="0" max="1000" value="0" required>
+            <small>0 = terus berulang sampai dihentikan.</small>
+          </label>
+          <label class="field">
+            <span>Durasi tonton minimum (detik)</span>
+            <input id="minSeconds" type="number" min="1" max="3600" value="5" required>
+          </label>
+          <label class="field">
+            <span>Durasi tonton maksimum (detik)</span>
+            <input id="maxSeconds" type="number" min="1" max="7200" value="15" required>
+          </label>
+          <label class="field span-2">
+            <span>Folder ekstensi (opsional)</span>
+            <input id="extensionPath" type="text" placeholder="Contoh: C:\ekstensi\adguard (folder berisi manifest.json)">
+            <small>Ekstensi unpacked dimuat di tiap siklus. Kosongkan jika tidak dipakai.</small>
+          </label>
+        </div>
+        <div id="formError" class="alert" hidden></div>
+        <div class="actions">
+          <button id="startBtn" class="btn primary" type="submit">Mulai uji</button>
+          <button id="stopBtn" class="btn danger" type="button" disabled>Hentikan</button>
+          <button id="exportBtn" class="btn ghost" type="button" disabled>Ekspor laporan JSON</button>
+        </div>
+      </form>
+      <p class="note">
+        Tiap tab memakai profil acak: user agent, timezone, locale, dan ukuran layar.
+        Tiap siklus memutar video di aplikasimu selama durasi acak antara minimum dan maksimum, lalu menutup profil
+        dan mulai lagi dengan profil baru. Cookie, cache, dan riwayat ikut terhapus bersama profil.
+        Alat ini tidak memakai VPN dan tidak bisa membuka situs publik.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Ringkasan</h2>
+        <div class="chips">
+          <span class="chip" id="statusChip">Siaga</span>
+          <span class="chip" id="elapsedChip">00:00</span>
+          <span class="chip" id="cycleChip">0 siklus</span>
+          <span class="chip" id="watchChip">0 detik ditonton</span>
+        </div>
+      </div>
+      <div id="tabGrid" class="tab-grid">
+        <p class="empty">Belum ada pengujian. Isi formulir lalu tekan “Mulai uji”.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Log</h2>
+      <div id="log" class="log" aria-live="polite"><p class="empty">Log akan muncul di sini.</p></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
